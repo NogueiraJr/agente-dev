@@ -1,0 +1,19 @@
+Spec: Vector store Chroma
+Purpose:
+  Armazenar os chunks do corpus em uma coleção Chroma persistente.
+Owns:
+  ./agente/vectorstore.py
+Must:
+  - O VectorStore é inicializado com um caminho e um embedder.
+  - add_texts adiciona textos com metadados e embeddings.
+  - similarity_search retorna os top_k textos mais similares.
+Must not:
+  - Não deve perder os dados existentes ao reiniciar (persistência).
+Tasks:
+  [x] Implementar VectorStore com add_texts e similarity_search.
+Done when:
+  - Após add_texts, similarity_search encontra um chunk relevante para uma query.
+Scenario: query sobre política
+  Given o corpus contém um documento sobre política de deploys
+  When similarity_search("política de deploys", top_k=1) é chamado
+  Then o chunk mais relevante contém "Política de deploys"

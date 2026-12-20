@@ -1,0 +1,18 @@
+Spec: Carregamento e split do corpus
+Purpose:
+  Carregar os .md do diretório corpus e dividir em chunks.
+Owns:
+  ./agente/corpus.py
+Must:
+  - load_documents lê todos os .md do diretório (não recursivo).
+  - split_chunks divide o texto por parágrafos (separador duplo newline).
+Must not:
+  - Não deve falhar se o diretório não existir (deve levantar FileNotFoundError).
+Tasks:
+  [x] Implementar load_documents e split_chunks.
+Done when:
+  - Um diretório com dois .md produz dois documentos e chunks não vazios.
+Scenario: dois .md
+  Given dois arquivos .md no corpus/
+  When load_documents("corpus") é chamado
+  Then são retornados dois textos

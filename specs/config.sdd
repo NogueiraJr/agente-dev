@@ -1,0 +1,24 @@
+Spec: Configuração
+Purpose:
+  Ler configurações do ambiente (provedor de LLM, modelos, caminhos, top_k, memória).
+Owns:
+  ./agente/config.py
+Must:
+  - O provedor padrão é "ollama".
+  - O host do Ollama pode ser sobrescrito por OLLAMA_HOST.
+  - O modelo de chat padrão é "qwen2.5-coder:3b".
+  - O modelo de embedding padrão é "all-minilm".
+  - O diretório do corpus é "corpus".
+  - O caminho da vector store é "data/chroma".
+  - TOP_K define o top_k (padrão 3).
+  - MAX_MESSAGES define a janela de memória (padrão 20).
+Must not:
+  - Não deve lançar exceção se as variáveis não estiverem definidas; usa os padrões.
+Tasks:
+  [x] Implementar Settings.from_env e get_settings.
+Done when:
+  - As variáveis de ambiente são lidas corretamente.
+Scenario: OLLAMA_HOST definido
+  Given OLLAMA_HOST=http://localhost:11434
+  When get_settings() é chamado
+  Then settings.ollama_host == "http://localhost:11434"

@@ -1,0 +1,18 @@
+Spec: Retriever
+Purpose:
+  Busca os chunks mais relevantes para uma query.
+Owns:
+  ./agente/retriever.py
+Must:
+  - search(query, top_k) retorna até top_k chunks.
+  - top_k padrão é o valor da configuração (3).
+Must not:
+  - Não deve retornar mais de top_k resultados.
+Tasks:
+  [x] Implementar Retriever.search.
+Done when:
+  - search("política") retorna no máximo 3 chunks.
+Scenario: top_k=2
+  Given um retriever com top_k=3
+  When search("política", top_k=2) é chamado
+  Then são retornados no máximo 2 chunks

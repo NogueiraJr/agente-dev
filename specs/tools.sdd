@@ -1,0 +1,19 @@
+Spec: Ferramentas
+Purpose:
+  Disponibilizar ferramentas (search_docs, list_documents, get_current_date) para o agente e para o MCP server.
+Owns:
+  ./agente/tools.py
+Must:
+  - search_docs(query, top_k=3) retorna os chunks mais relevantes.
+  - list_documents() lista os .md do corpus.
+  - get_current_date() retorna a data atual (YYYY-MM-DD).
+Must not:
+  - search_docs deve falhar se o retriever não estiver inicializado.
+Tasks:
+  [x] Implementar as três ferramentas e set_retriever.
+Done when:
+  - search_docs usa o retriever e retorna texto.
+Scenario: search_docs
+  Given um retriever inicializado
+  When search_docs("política") é chamado
+  Then retorna os chunks relevantes

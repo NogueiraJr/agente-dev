@@ -1,0 +1,19 @@
+Spec: CLI
+Purpose:
+  Executar o agente via linha de comando com uma pergunta.
+Owns:
+  ./cli.py
+Must:
+  - Aceita a pergunta como argumento ou via input().
+  - Garante que o retriever está inicializado (indexa o corpus na primeira execução).
+  - Invoca o agente e imprime a última resposta do modelo.
+Must not:
+  - Não deve perder a memória entre execuções (cada execução é independente).
+Tasks:
+  [x] Implementar main() do CLI.
+Done when:
+  - python cli.py "Qual é a política de deploys?" imprime uma resposta.
+Scenario: pergunta sobre política
+  Given o corpus indexado
+  When cli.py é chamado com "Qual é a política de deploys?"
+  Then a resposta é impressa

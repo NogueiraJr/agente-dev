@@ -1,0 +1,19 @@
+Spec: Agente
+Purpose:
+  Construir o agente LangGraph (create_agent) com as ferramentas e um system prompt.
+Owns:
+  ./agente/agent.py
+Must:
+  - O agente usa o LLM configurado (get_llm).
+  - As ferramentas são search_docs, list_documents e get_current_date.
+  - Um system prompt orienta o agente a usar o corpus e as ferramentas.
+Must not:
+  - Não deve criar ferramentas fora da lista definida.
+Tasks:
+  [x] Implementar build_agent.
+Done when:
+  - build_agent retorna um CompiledStateGraph com as três ferramentas.
+Scenario: build_agent
+  Given o LLM configurado
+  When build_agent() é chamado
+  Then o agente tem as ferramentas search_docs, list_documents, get_current_date
